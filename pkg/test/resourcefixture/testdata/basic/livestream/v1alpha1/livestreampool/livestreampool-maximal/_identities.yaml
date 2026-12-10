@@ -1,0 +1,12 @@
+- caisURL: //livestream.googleapis.com/projects/${projectId}/locations/us-west2/inputs/livestreampool-max-input-${uniqueId}
+  group: livestream.cnrm.cloud.google.com
+  kind: LiveStreamInput
+  name: livestreampool-max-input-${uniqueId}
+  namespace: ${uniqueId}
+  version: v1alpha1
+- caisURL: //livestream.googleapis.com/projects/${projectId}/locations/us-west2/pools/default
+  group: livestream.cnrm.cloud.google.com
+  kind: LiveStreamPool
+  name: livestreampool-maximal-${uniqueId}
+  namespace: ${uniqueId}
+  version: v1alpha1

@@ -37,10 +37,6 @@ type LiveStreamPoolSpec struct {
 	// The LiveStreamPool name. If not given, the metadata.name will be used.
 	ResourceID *string `json:"resourceID,omitempty"`
 
-	// User-defined key/value metadata.
-	// +kcc:proto:field=google.cloud.video.livestream.v1.Pool.labels
-	Labels map[string]string `json:"labels,omitempty"`
-
 	// Network configuration for the pool.
 	// +kcc:proto:field=google.cloud.video.livestream.v1.Pool.network_config
 	NetworkConfig *Pool_NetworkConfig `json:"networkConfig,omitempty"`

@@ -86,6 +86,16 @@
   5. Updated REST documentation links to `https://cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.pools` and service-docs to `https://cloud.google.com/livestream/docs/reference/rest`.
   6. Resolved all `judgement_queue.yaml` entries for `LiveStreamPool`.
 
+### [2026-12-10] LiveStreamPool direct controller, E2E fixtures, and fuzzer implementation
+- **Context**: Greenfield Step 2 implementation for `LiveStreamPool` (`livestream.cnrm.cloud.google.com/v1alpha1`).
+- **Findings & Solution**:
+  1. In Google Cloud Live Stream API, `Pool` is a singleton resource per project and location, automatically instantiated by GCP at `projects/{project}/locations/{location}/pools/default` upon creation of the first `LiveStreamInput` in that location.
+  2. The Live Stream API does not support `CreatePool` or `DeletePool` RPCs; only `GetPool` and `UpdatePool` (PATCH) exist. The direct controller handles this via the singleton pattern (`UpdatePool` on Create, and a no-op Delete that removes the finalizer without deleting the underlying GCP resource).
+  3. Real GCP `UpdatePool` rejects label updates with `googleapi: Error 400: The request was invalid: labels can't be updated`. Top-level `labels` was removed from `LiveStreamPoolSpec`, matching KCC Greenfield standards, and `LiveStreamPool` was added to `IsNonDeletable()` in `pkg/test/httplogreport/fixture/loader.go`.
+  4. Test fixtures for `LiveStreamPool` provision a `LiveStreamInput` in `dependencies.yaml` to ensure the default pool is automatically created by GCP before `LiveStreamPool` reconciles.
+  5. Minimal (`livestreampool-minimal`) and maximal (`livestreampool-maximal`) E2E fixtures were recorded against real GCP with `RECORD_AUDIT_PROBE=1 ./hack/record-gcp`, passing all V1–V7 automated validation checks and ratcheting re-reconciliation testing.
+
+
 
 
 

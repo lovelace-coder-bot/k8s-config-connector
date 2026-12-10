@@ -61,11 +61,6 @@ spec:
           spec:
             description: LiveStreamPoolSpec defines the desired state of LiveStreamPool
             properties:
-              labels:
-                additionalProperties:
-                  type: string
-                description: User-defined key/value metadata.
-                type: object
               location:
                 description: The location that this resource belongs to.
                 type: string

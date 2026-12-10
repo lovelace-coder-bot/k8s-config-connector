@@ -845,6 +845,7 @@ func LiveStreamPoolObservedState_FromProto(mapCtx *direct.MapContext, in *pb.Poo
 	// MISSING: Name
 	out.CreateTime = direct.StringTimestamp_FromProto(mapCtx, in.GetCreateTime())
 	out.UpdateTime = direct.StringTimestamp_FromProto(mapCtx, in.GetUpdateTime())
+	// MISSING: Labels
 	return out
 }
 func LiveStreamPoolObservedState_ToProto(mapCtx *direct.MapContext, in *krm.LiveStreamPoolObservedState) *pb.Pool {
@@ -855,6 +856,7 @@ func LiveStreamPoolObservedState_ToProto(mapCtx *direct.MapContext, in *krm.Live
 	// MISSING: Name
 	out.CreateTime = direct.StringTimestamp_ToProto(mapCtx, in.CreateTime)
 	out.UpdateTime = direct.StringTimestamp_ToProto(mapCtx, in.UpdateTime)
+	// MISSING: Labels
 	return out
 }
 func LiveStreamPoolSpec_FromProto(mapCtx *direct.MapContext, in *pb.Pool) *krm.LiveStreamPoolSpec {
@@ -863,7 +865,7 @@ func LiveStreamPoolSpec_FromProto(mapCtx *direct.MapContext, in *pb.Pool) *krm.L
 	}
 	out := &krm.LiveStreamPoolSpec{}
 	// MISSING: Name
-	out.Labels = in.Labels
+	// MISSING: Labels
 	out.NetworkConfig = Pool_NetworkConfig_FromProto(mapCtx, in.GetNetworkConfig())
 	return out
 }
@@ -873,7 +875,7 @@ func LiveStreamPoolSpec_ToProto(mapCtx *direct.MapContext, in *krm.LiveStreamPoo
 	}
 	out := &pb.Pool{}
 	// MISSING: Name
-	out.Labels = in.Labels
+	// MISSING: Labels
 	out.NetworkConfig = Pool_NetworkConfig_ToProto(mapCtx, in.NetworkConfig)
 	return out
 }
